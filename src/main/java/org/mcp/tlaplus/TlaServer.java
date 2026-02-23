@@ -133,7 +133,7 @@ public class TlaServer {
     private static SyncToolSpecification parseTool(ServerConfig config) {
         return new SyncToolSpecification(
             new McpSchema.Tool(
-                "tlaplus/parse", "Parse TLA+ Spec",
+                "tlaplus_parse", "Parse TLA+ Spec",
                 "Parse a TLA+ specification using SANY to check for syntax and semantic errors.",
                 specInputSchema(), null, null, null),
             (exchange, request) -> {
@@ -152,7 +152,7 @@ public class TlaServer {
     private static SyncToolSpecification modelCheckTool(ServerConfig config) {
         return new SyncToolSpecification(
             new McpSchema.Tool(
-                "tlaplus/modelcheck", "Model Check TLA+ Spec",
+                "tlaplus_modelcheck", "Model Check TLA+ Spec",
                 "Run the TLC model checker on a TLA+ specification with a given configuration.",
                 modelCheckInputSchema(), null, null, null),
             (exchange, request) -> {
@@ -173,7 +173,7 @@ public class TlaServer {
     private static SyncToolSpecification plusCalTool(ServerConfig config) {
         return new SyncToolSpecification(
             new McpSchema.Tool(
-                "tlaplus/pluscal-translate", "Translate PlusCal to TLA+",
+                "tlaplus_pluscal-translate", "Translate PlusCal to TLA+",
                 "Translate a PlusCal algorithm embedded in a TLA+ module to TLA+ actions.",
                 specInputSchema(), null, null, null),
             (exchange, request) -> {
@@ -189,7 +189,7 @@ public class TlaServer {
     private static SyncToolSpecification specInfoTool(ServerConfig config) {
         return new SyncToolSpecification(
             new McpSchema.Tool(
-                "tlaplus/spec-info", "Get TLA+ Spec Info",
+                "tlaplus_spec-info", "Get TLA+ Spec Info",
                 "Extract structural information from a TLA+ specification: module name, variables, constants, operators, etc.",
                 specInputSchema(), null, null, null),
             (exchange, request) -> {
@@ -208,7 +208,7 @@ public class TlaServer {
     private static SyncToolSpecification evalTool(ServerConfig config) {
         return new SyncToolSpecification(
             new McpSchema.Tool(
-                "tlaplus/eval", "Evaluate TLA+ Expression",
+                "tlaplus_eval", "Evaluate TLA+ Expression",
                 "Evaluate a constant TLA+ expression and return its value.",
                 evalInputSchema(), null, null, null),
             (exchange, request) -> {
@@ -223,7 +223,7 @@ public class TlaServer {
     private static SyncToolSpecification traceTool(ServerConfig config) {
         return new SyncToolSpecification(
             new McpSchema.Tool(
-                "tlaplus/trace", "Generate TLA+ Error Trace",
+                "tlaplus_trace", "Generate TLA+ Error Trace",
                 "Run TLC model checker and generate a detailed error trace with state graph output.",
                 modelCheckInputSchema(), null, null, null),
             (exchange, request) -> {
