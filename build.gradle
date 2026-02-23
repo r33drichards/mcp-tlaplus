@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform("io.modelcontextprotocol.sdk:mcp-bom:1.0.0-RC3")
+    implementation "io.modelcontextprotocol.sdk:mcp"
+
+    // tla2tools.jar — resolved from TLA2TOOLS_JAR env var or local libs/
+    if (System.getenv("TLA2TOOLS_JAR")) {
+        implementation files(System.getenv("TLA2TOOLS_JAR"))
+    } else {
+        implementation fileTree(dir: 'libs', include: ['tla2tools.jar'])
+    }
+
+    // Embedded Jetty for Streamable-HTTP transport
+    implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.0.16'
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'org.mcp.tlaplus.TlaServer'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
