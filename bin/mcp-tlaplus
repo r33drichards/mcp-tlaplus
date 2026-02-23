@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+JAR="${SCRIPT_DIR}/../build/libs/mcp-tlaplus-all.jar"
+
+# Find the shadow jar
+if [ ! -f "$JAR" ]; then
+    JAR=$(ls "${SCRIPT_DIR}/../build/libs/"*-all.jar 2>/dev/null | head -1)
+fi
+
+if [ -z "$JAR" ] || [ ! -f "$JAR" ]; then
+    echo "Error: Fat jar not found. Run 'gradle shadowJar' first." >&2
+    exit 1
+fi
+
+TLA2TOOLS="${TLA2TOOLS_JAR:-${SCRIPT_DIR}/../libs/tla2tools.jar}"
+if [ ! -f "$TLA2TOOLS" ]; then
+    echo "Error: tla2tools.jar not found. Set TLA2TOOLS_JAR env var." >&2
+    exit 1
+fi
+
+exec java -cp "$JAR:$TLA2TOOLS" org.mcp.tlaplus.TlaServer "$@"
