@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tlaplus": {
+      "command": "/path/to/mcp-tlaplus/bin/mcp-tlaplus",
+      "args": ["--allow-file-access=true"],
+      "env": {
+        "TLA2TOOLS_JAR": "/path/to/tla2tools.jar"
+      }
+    }
+  }
+}
